@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creador de Temas · Haz el tema de tu pantalla Android</title>
+<meta name="description" content="App gratuita para Android con la que creas temas para tu pantalla de bloqueo y de inicio: tu foto, un borde de luz, lluvia o estrellas, un texto y un widget a juego.">
+<meta name="theme-color" content="#0a1d27">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Creador de Temas">
+<meta property="og:description" content="Haz el tema de tu pantalla Android con tu foto, un borde de luz y efectos en movimiento.">
+<meta property="og:url" content="https://jansendev.github.io/creador-temas-web/">
+<meta property="og:image" content="https://jansendev.github.io/creador-temas-web/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <nav class="ancho" aria-label="Secciones">
+    <a class="marca" href="#inicio"><img src="icono.svg" alt="" width="36" height="36">Creador de Temas</a>
+    <a href="#editor">El editor</a>
+    <a href="#compartir">Compartir</a>
+    <a href="#instalar">Instalar</a>
+  </nav>
+  <div class="ancho portada" id="inicio">
+    <div class="intro">
+      <h1>Haz el tema de tu pantalla</h1>
+      <p class="entrada">Tu foto, un borde de luz, lluvia o estrellas y unas palabras tuyas. Lo armas en el teléfono y lo pones en el bloqueo, en el inicio o en ambos.</p>
+      <a class="descarga" href="https://github.com/JansenDev/creador-temas-web/releases/latest/download/CreadorDeTemas.apk">Descargar para Android</a>
+      <p class="version" id="version">Gratis. Para Android 9 o posterior.</p>
+    </div>
+    <div class="telefono"><canvas id="pantalla" width="720" height="1560" role="img" aria-label="Teléfono con el tema que estás armando"></canvas></div>
+    <form class="mandos" id="mandos" aria-label="Arma un tema de prueba">
+      <p class="invita">Pruébalo aquí: la página se viste con tu tema.</p>
+      <fieldset><legend>Tema</legend><div class="opciones">
+        <label><input type="radio" name="tema" value="aurora" checked><span>Aurora</span></label>
+        <label><input type="radio" name="tema" value="noche"><span>Noche</span></label>
+        <label><input type="radio" name="tema" value="neon"><span>Neón</span></label>
+        <label><input type="radio" name="tema" value="atardecer"><span>Atardecer</span></label>
+      </div></fieldset>
+      <fieldset><legend>Efecto</legend><div class="opciones">
+        <label><input type="radio" name="efecto" value="particulas" checked><span>Partículas</span></label>
+        <label><input type="radio" name="efecto" value="lluvia"><span>Lluvia</span></label>
+        <label><input type="radio" name="efecto" value="estrellas"><span>Estrellas</span></label>
+        <label><input type="radio" name="efecto" value="ninguno"><span>Ninguno</span></label>
+      </div></fieldset>
+      <fieldset><legend>Borde</legend><div class="opciones">
+        <label><input type="radio" name="borde" value="giro" checked><span>Giro</span></label>
+        <label><input type="radio" name="borde" value="cometa"><span>Cometa</span></label>
+        <label><input type="radio" name="borde" value="respiracion"><span>Respiración</span></label>
+      </div></fieldset>
+      <label class="campo">Texto<input type="text" id="texto" maxlength="40" placeholder="Escribe algo" autocomplete="off"></label>
+      <label class="campo">Tu foto<input type="file" id="foto" accept="image/*"></label>
+      <p class="nota" id="aviso" role="status">La foto se queda en tu navegador, no se sube.</p>
+    </form>
+  </div>
+</header>
+
+<main>
+<section id="editor"><div class="ancho dos">
+  <div class="capturas">
+    <img src="lista.jpg" width="540" height="1200" alt="Lista «Mis temas» de la app, con la miniatura de cada tema." loading="lazy">
+    <img src="editor.jpg" width="540" height="1200" alt="Editor de la app con la vista previa a pantalla completa y los controles abajo." loading="lazy">
+  </div>
+  <div>
+    <h2>Lo que mueves se ve al momento</h2>
+    <dl>
+      <div><dt>Fondo</dt><dd>Tu foto, que puedes mover, acercar y oscurecer, o un degradado con tus dos colores.</dd></div>
+      <div><dt>Colores de tu foto</dt><dd>La app saca los tonos de la imagen y pinta con ellos el borde, el efecto y el texto.</dd></div>
+      <div><dt>Borde y efectos</dt><dd>Cuatro movimientos de luz, y partículas, lluvia o estrellas a tu ritmo.</dd></div>
+      <div><dt>Texto</dt><dd>Seis tipos de letra. Lo arrastras hasta donde quede bien.</dd></div>
+      <div><dt>Widget</dt><dd>Hora, fecha y batería para el inicio, con los colores del tema puesto.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="compartir"><div class="ancho dos texto">
+  <h2>Pásale tu tema a alguien</h2>
+  <div>
+    <p>Cada tema se guarda en un archivo <b>.tema</b> con su foto incluida. Lo envías por el chat que uses y la otra persona lo abre en su app.</p>
+    <p>Allí le queda como un tema más: puede ponerlo tal cual o cambiarlo.</p>
+  </div>
+</div></section>
+
+<section><div class="ancho dos texto">
+  <h2>Hasta dónde llega</h2>
+  <ul>
+    <li><b>Reemplaza tu fondo actual.</b> La app no puede devolvértelo después: si es una imagen que quieres, guárdala antes en tu galería.</li>
+    <li><b>No cambia los iconos, los menús ni el reloj del bloqueo.</b> Android no se lo permite a una app normal.</li>
+    <li><b>Gasta algo más de batería</b> que un fondo fijo. Se detiene cuando la pantalla no se ve.</li>
+    <li><b>No pide permisos ni usa internet.</b> Tus fotos no salen del teléfono, salvo que compartas un tema.</li>
+  </ul>
+</div></section>
+
+<section id="instalar"><div class="ancho dos texto">
+  <div>
+    <h2>Instálala</h2>
+    <p class="guia">No está en Google Play, así que tu teléfono te pedirá confirmar la instalación.</p>
+    <a class="descarga" href="https://github.com/JansenDev/creador-temas-web/releases/latest/download/CreadorDeTemas.apk">Descargar para Android</a>
+  </div>
+  <ol>
+    <li><b>Abre el archivo descargado</b> y permite instalar apps desde tu navegador.</li>
+    <li><b>Toca «Crear tema»</b>, elige una foto y ajusta lo demás. Al terminar, toca «Guardar».</li>
+    <li><b>Toca tu tema y elige «Aplicar».</b> Android te pregunta en qué pantalla lo quieres.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="ancho">
+  <span>Creador de Temas, de JansenDev</span>
+  <a href="https://github.com/JansenDev/creador-temas-web/releases">Todas las versiones</a>
+  <a href="https://jansendev.github.io/apps/">Más programas</a>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
